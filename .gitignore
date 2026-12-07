@@ -1,0 +1,19 @@
+# Build output
+build/
+out/
+.gradle/
+
+# Stray build artifacts
+META-INF/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log

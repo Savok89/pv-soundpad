@@ -1,0 +1,15 @@
+{
+    "key.category.pv-soundpad.soundpad": "Soundpad",
+    "key.pv-soundpad.reload":  "Reload sound folder",
+    "key.pv-soundpad.slot.9":  "Soundpad: sound 9 (Shift+9)",
+    "key.pv-soundpad.stop":  "Stop sounds",
+    "key.pv-soundpad.slot.6":  "Soundpad: sound 6 (Shift+6)",
+    "key.pv-soundpad.menu":  "Open Soundpad",
+    "key.pv-soundpad.slot.7":  "Soundpad: sound 7 (Shift+7)",
+    "key.pv-soundpad.slot.1":  "Soundpad: sound 1 (Shift+1)",
+    "key.pv-soundpad.slot.4":  "Soundpad: sound 4 (Shift+4)",
+    "key.pv-soundpad.slot.5":  "Soundpad: sound 5 (Shift+5)",
+    "key.pv-soundpad.slot.2":  "Soundpad: sound 2 (Shift+2)",
+    "key.pv-soundpad.slot.8":  "Soundpad: sound 8 (Shift+8)",
+    "key.pv-soundpad.slot.3":  "Soundpad: sound 3 (Shift+3)"
+}

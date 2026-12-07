@@ -1,0 +1,69 @@
+plugins {
+    id 'java'
+}
+
+group = 'dev.multitool'
+version = '1.8.0'
+
+repositories {
+    maven { url = 'https://repo.plasmoverse.com/releases' }
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+def mcJarPath = findProperty('mcJar') ?:
+        "${System.getenv('APPDATA')}/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar"
+def mcJar = file(mcJarPath)
+
+def pvJarPath = findProperty('pvJar') ?:
+        "${System.getenv('APPDATA')}/PrismLauncher/instances/26.3 Fabric/minecraft/mods/plasmovoice-fabric-26.3-2.1.17.jar"
+def pvJar = file(pvJarPath)
+
+def mp3Jar = file('libs/jlayer-1.0.1.jar')
+
+dependencies {
+    compileOnly 'su.plo.voice.api:client:2.1.17'
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.1.0'
+    compileOnly 'net.fabricmc:fabric-loader:0.20.1'
+    compileOnly 'org.slf4j:slf4j-api:2.0.17'
+    compileOnly files(mcJar)
+    compileOnly files(pvJar)
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+
+    doFirst {
+        if (!mcJar.exists()) {
+            throw new GradleException("Minecraft client jar not found: ${mcJar}. " +
+                    "Передайте путь через -PmcJar=<path to minecraft-26.3-client.jar>")
+        }
+    }
+}
+
+jar {
+    archiveBaseName = 'pv-soundpad'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    // JLayer decodes MP3; Java Sound has no MP3 codec. Only the decoder package is
+    // embedded (it is LGPL 2.1, see THIRD_PARTY_NOTICES.md) — ~50 KB.
+    from(zipTree(mp3Jar)) {
+        include 'javazoom/jl/decoder/**'
+    }
+    from('THIRD_PARTY_NOTICES.md')
+
+    doFirst {
+        if (!mp3Jar.exists()) {
+            throw new GradleException("MP3 decoder jar not found: ${mp3Jar}")
+        }
+    }
+
+    manifest {
+        attributes(
+                'Implementation-Title': 'PV Soundpad',
+                'Implementation-Version': project.version
+        )
+    }
+}

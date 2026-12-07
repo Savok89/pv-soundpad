@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "pv-soundpad",
+  "version": "1.8.0",
+  "name": "PV Soundpad",
+  "description": "Soundboard for Plasmo Voice: plays WAV and MP3 files into your microphone, with an in-game menu.",
+  "authors": [
+    "MultiTool"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.multitool.pvsoundpad.SoundpadAddon"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "plasmovoice": ">=2.1.0",
+    "minecraft": ">=26.3"
+  },
+  "recommends": {
+    "fabric-api": "*"
+  }
+}
